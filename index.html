@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html  >
+<html lang="en">
 <head>
   <!-- Site made with Mobirise Website Builder v6.1.12, https://mobirise.com -->
   <meta charset="UTF-8">
@@ -24,8 +24,15 @@
   
   
   
+<style>
+#language-switch {position:fixed;top:18px;right:18px;z-index:1050;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.8);color:white;padding:7px 12px;border:1px solid rgba(255,255,255,.4);font:14px Onest,Arial,sans-serif;}
+#language-switch button {background:none;border:0;color:#fff;padding:5px;cursor:pointer;font:inherit;opacity:.65;}
+#language-switch button[aria-pressed="true"] {opacity:1;text-decoration:underline;text-underline-offset:4px;}
+#language-switch button:focus-visible {outline:2px solid white;}
+</style>
 </head>
 <body>
+<nav id="language-switch" aria-label="Language"><button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" lang="pt-BR" data-lang="pt-BR" aria-pressed="false">PT</button></nav>
   
   <section data-bs-version="5.1" class="header18 cid-vlBM7dhLO6 mbr-fullscreen mbr-parallax-background" id="hero-15-vlBM7dhLO6">
   
@@ -315,5 +322,37 @@
   
   
   <input name="animation" type="hidden">
-  </body>
+  <script>
+(function () {
+ const translations = new Map([["An interdisciplinary artistic practice by Renata Sousa.", "Uma prática artística interdisciplinar de Renata Sousa."], ["// BODY / ART / ABSURDITY / MATTER / PERFORMANCE //", "// CORPO / ARTE / ABSURDO / MATÉRIA / PERFORMANCE //"], ["Skin, ink, silence.", "Pele, tinta, silêncio."], ["Absurd", "Absurdo"], ["Nothing decorative.", "Nada decorativo."], ["Nothing illustrative.", "Nada ilustrativo."], ["Everything that followed came from there.", "Tudo o que veio depois nasceu dali."], ["It did not begin as a plan.", "Não começou como um plano."], ["It emerged from an encounter with the absurd.", "Surgiu de um encontro com o absurdo."], ["This project does not seek explanation.", "Este projeto não busca explicação."], ["It seeks presence.", "Busca presença."], ["Paint, fabric and skin are not supports.", "Tinta, tecido e pele não são suportes."], ["They are matter.", "São matéria."], ["The body does not illustrate an idea.", "O corpo não ilustra uma ideia."], ["It becomes the place where the work takes place.", "Torna-se o lugar onde a obra acontece."], ["A performance becomes an encounter.", "Uma performance torna-se um encontro."], ["The encounter becomes a trace.", "O encontro torna-se um vestígio."], ["And once the work leaves the body,", "E quando a obra deixa o corpo,"], ["its meaning is no longer mine.", "seu significado já não me pertence."], ["ABSURD. ABSURD SENSIBILITY.", "ABSURDO. SENSIBILIDADE ABSURDA."], ["Every answer is true to the one who gives it.", "Toda resposta é verdadeira para quem a dá."], ["There is no interference. Nothing is definitive.", "Não há interferência. Nada é definitivo."], ["Everything coexists.", "Tudo coexiste."], ["Skin to eyes.", "Da pele aos olhos."], ["Matter to image.", "Da matéria à imagem."], ["Body to thought.", "Do corpo ao pensamento."], ["What do you see?", "O que você vê?"], ["What do you feel?", "O que você sente?"], ["My absurd has no beginning and no end.", "Meu absurdo não tem começo nem fim."], ["It is an ongoing field of interpretation.", "É um campo contínuo de interpretação."], ["The absurd is my revolt armed with art, paint and skin.", "O absurdo é minha revolta armada de arte, tinta e pele."], ["Previous", "Anterior"], ["Next", "Próximo"], ["Collaborators", "Colaboradores"], ["Root collaborator & creative force.", "Colaborador fundamental e força criativa."], ["Exclusive photographer & visual artist.", "Fotógrafo exclusivo e artista visual."], ["Graphic designer & visual artist.", "Designer gráfico e artista visual."], ["CONTACT", "CONTATO"], ["Exhibitions. Collaborations. Correspondence.", "Exposições. Colaborações. Correspondências."], ["BASED IN", "COM BASE EM"], ["© Copyright 2026 ASS-OCIATION Art by Renata Sousa - All Rights Reserved", "© 2026 ASS-OCIATION — Arte de Renata Sousa. Todos os direitos reservados."]]);
+ const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+ const entries = [];
+ while (walker.nextNode()) {
+   const node = walker.currentNode;
+   if (node.parentElement.closest('script, style, #language-switch')) continue;
+   const original = node.nodeValue;
+   const key = original.trim();
+   if (translations.has(key)) entries.push([node, original, original.replace(key, translations.get(key))]);
+ }
+ const nav = document.getElementById('language-switch');
+ const title = document.title;
+ const meta = document.querySelector('meta[name="description"]');
+ const description = meta.content;
+ function setLanguage(lang) {
+   const pt = lang === 'pt-BR';
+   entries.forEach(([node, en, translated]) => {node.nodeValue = pt ? translated : en;});
+   document.documentElement.lang = lang;
+   document.title = pt ? 'ASS-OCIATION | Arte interdisciplinar de Renata Sousa' : title;
+   meta.content = pt ? 'ASS-OCIATION — prática artística interdisciplinar de Renata Sousa que explora corpo, performance, imagem, som, matéria e o absurdo.' : description;
+   nav.setAttribute('aria-label', pt ? 'Idioma' : 'Language');
+   nav.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
+   try {localStorage.setItem('association-language', lang);} catch(e) {}
+ }
+ nav.querySelectorAll('button').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+ let saved = 'en';
+ try {saved = localStorage.getItem('association-language') || 'en';} catch(e) {}
+ setLanguage(saved === 'pt-BR' ? 'pt-BR' : 'en');
+})();
+</script>
+</body>
 </html>
