@@ -29,6 +29,14 @@
 #language-switch button {background:none;border:0;color:#fff;padding:5px;cursor:pointer;font:inherit;opacity:.65;}
 #language-switch button[aria-pressed="true"] {opacity:1;text-decoration:underline;text-underline-offset:4px;}
 #language-switch button:focus-visible {outline:2px solid white;}
+
+#artist-bio {background:#000;color:#fff;padding:clamp(64px,9vw,140px) 0;font-family:Onest,Arial,sans-serif;}
+#artist-bio .artist-layout {display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;}
+#artist-bio h2 {color:#fff;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;margin:0 0 12px;}
+#artist-bio .artist-role {color:#ccc;font-size:.9rem;letter-spacing:.08em;margin-bottom:32px;}
+#artist-bio p {color:#fff;font-size:1.05rem;line-height:1.65;margin:0 0 1.1em;}
+#artist-bio img {display:block;width:100%;height:auto;max-height:780px;object-fit:contain;}
+@media(max-width:767px){#artist-bio .artist-layout{grid-template-columns:1fr;}#artist-bio .artist-portrait{order:-1;}#artist-bio img{max-height:620px;}}
 </style>
 </head>
 <body>
@@ -177,6 +185,20 @@
     </div>
 </section>
 
+<section id="artist-bio" aria-labelledby="artist-name">
+  <div class="container artist-layout">
+    <div class="artist-copy">
+      <h2 id="artist-name">RENATA SOUSA</h2>
+      <div class="artist-role">ARTIST / DANCER / PERFORMER</div>
+      <p>Renata Sousa (b. 1990, Paraná, Brazil) is a multidisciplinary artist, dancer, performer and communicator currently based in Portugal.</p>
+      <p>With a background in dance and a degree in Social Communication and Journalism, her artistic practice investigates human existence and its physical traces through movement, paint, fabric, sound and writing.</p>
+      <p>Through ASS-OCIATION, her ongoing artistic research, she explores the body as an archive and a territory of friction, working directly with gesture, pressure and raw matter.</p>
+      <p>Her practice brings together contemporary dance, live material creation, multilingual vocal experimentation, costume construction and audiovisual research.</p>
+    </div>
+    <div class="artist-portrait"><img src="assets/images/renata-sousa-portrait.png" alt="Renata Sousa" loading="lazy"></div>
+  </div>
+</section>
+
 <section data-bs-version="5.1" class="features16 cid-vuakO8cBnX" id="features016-18">  
   
   
@@ -201,7 +223,7 @@
             <h4 class="card-title mbr-fonts-style mb-0 display-7">
               <strong>Till Lindemann</strong></h4>
             <h5 class="card-text mbr-fonts-style mt-3 display-7">
-              Root collaborator &amp; creative force.</h5>
+              Co-creator of ASS-OCIATION &amp; artistic collaborator.</h5>
             <div class="link-wrap">
               
             </div>
@@ -219,7 +241,7 @@
             <h4 class="card-title mbr-fonts-style mb-0 display-7">
               <strong>Luiz Lima</strong></h4>
             <h5 class="card-text mbr-fonts-style mt-3 display-7">
-              Exclusive photographer &amp; visual artist.</h5>
+              Photographer &amp; visual artist.</h5>
             <div class="link-wrap">
               
             </div>
@@ -236,7 +258,7 @@
             </div>
             <h4 class="card-title mbr-fonts-style mb-0 display-7">
               <strong>Vitor Thadeu</strong></h4>
-            <h5 class="card-text mbr-fonts-style mt-3 display-7">Graphic designer &amp; visual artist.&nbsp;</h5>
+            <h5 class="card-text mbr-fonts-style mt-3 display-7">Supporting designer &amp; visual artist.&nbsp;</h5>
             <div class="link-wrap">
               
             </div>
@@ -257,7 +279,7 @@
             <div class="col-12 content-head">
                 <div class="mbr-section-head mb-5">
                     <h3 class="mbr-section-title mbr-fonts-style align-center mb-0 display-7">
-                        CONTACT&nbsp;<br><em>Exhibitions. Collaborations. Correspondence.</em></h3>
+                        CONTACT&nbsp;<br><em>Exhibitions. Collaborations. Commissions.</em></h3>
                     
                 </div>
             </div>
@@ -324,7 +346,7 @@
   <input name="animation" type="hidden">
   <script>
 (function () {
- const translations = new Map([["An interdisciplinary artistic practice by Renata Sousa.", "Uma prática artística interdisciplinar de Renata Sousa."], ["// BODY / ART / ABSURDITY / MATTER / PERFORMANCE //", "// CORPO / ARTE / ABSURDO / MATÉRIA / PERFORMANCE //"], ["Skin, ink, silence.", "Pele, tinta, silêncio."], ["Absurd", "Absurdo"], ["Nothing decorative.", "Nada decorativo."], ["Nothing illustrative.", "Nada ilustrativo."], ["Everything that followed came from there.", "Tudo o que veio depois nasceu dali."], ["It did not begin as a plan.", "Não começou como um plano."], ["It emerged from an encounter with the absurd.", "Surgiu de um encontro com o absurdo."], ["This project does not seek explanation.", "Este projeto não busca explicação."], ["It seeks presence.", "Busca presença."], ["Paint, fabric and skin are not supports.", "Tinta, tecido e pele não são suportes."], ["They are matter.", "São matéria."], ["The body does not illustrate an idea.", "O corpo não ilustra uma ideia."], ["It becomes the place where the work takes place.", "Torna-se o lugar onde a obra acontece."], ["A performance becomes an encounter.", "Uma performance torna-se um encontro."], ["The encounter becomes a trace.", "O encontro torna-se um vestígio."], ["And once the work leaves the body,", "E quando a obra deixa o corpo,"], ["its meaning is no longer mine.", "seu significado já não me pertence."], ["ABSURD. ABSURD SENSIBILITY.", "ABSURDO. SENSIBILIDADE ABSURDA."], ["Every answer is true to the one who gives it.", "Toda resposta é verdadeira para quem a dá."], ["There is no interference. Nothing is definitive.", "Não há interferência. Nada é definitivo."], ["Everything coexists.", "Tudo coexiste."], ["Skin to eyes.", "Da pele aos olhos."], ["Matter to image.", "Da matéria à imagem."], ["Body to thought.", "Do corpo ao pensamento."], ["What do you see?", "O que você vê?"], ["What do you feel?", "O que você sente?"], ["My absurd has no beginning and no end.", "Meu absurdo não tem começo nem fim."], ["It is an ongoing field of interpretation.", "É um campo contínuo de interpretação."], ["The absurd is my revolt armed with art, paint and skin.", "O absurdo é minha revolta armada de arte, tinta e pele."], ["Previous", "Anterior"], ["Next", "Próximo"], ["Collaborators", "Colaboradores"], ["Root collaborator & creative force.", "Colaborador fundamental e força criativa."], ["Exclusive photographer & visual artist.", "Fotógrafo exclusivo e artista visual."], ["Graphic designer & visual artist.", "Designer gráfico e artista visual."], ["CONTACT", "CONTATO"], ["Exhibitions. Collaborations. Correspondence.", "Exposições. Colaborações. Correspondências."], ["BASED IN", "COM BASE EM"], ["© Copyright 2026 ASS-OCIATION Art by Renata Sousa - All Rights Reserved", "© 2026 ASS-OCIATION — Arte de Renata Sousa. Todos os direitos reservados."]]);
+ const translations = new Map([["An interdisciplinary artistic practice by Renata Sousa.", "Uma prática artística interdisciplinar de Renata Sousa."], ["// BODY / ART / ABSURDITY / MATTER / PERFORMANCE //", "// CORPO / ARTE / ABSURDO / MATÉRIA / PERFORMANCE //"], ["Skin, ink, silence.", "Pele, tinta, silêncio."], ["Absurd", "Absurdo"], ["Nothing decorative.", "Nada decorativo."], ["Nothing illustrative.", "Nada ilustrativo."], ["Everything that followed came from there.", "Tudo o que veio depois nasceu dali."], ["It did not begin as a plan.", "Não começou como um plano."], ["It emerged from an encounter with the absurd.", "Surgiu de um encontro com o absurdo."], ["This project does not seek explanation.", "Este projeto não busca explicação."], ["It seeks presence.", "Busca presença."], ["Paint, fabric and skin are not supports.", "Tinta, tecido e pele não são suportes."], ["They are matter.", "São matéria."], ["The body does not illustrate an idea.", "O corpo não ilustra uma ideia."], ["It becomes the place where the work takes place.", "Torna-se o lugar onde a obra acontece."], ["A performance becomes an encounter.", "Uma performance torna-se um encontro."], ["The encounter becomes a trace.", "O encontro torna-se um vestígio."], ["And once the work leaves the body,", "E quando a obra deixa o corpo,"], ["its meaning is no longer mine.", "seu significado já não me pertence."], ["ABSURD. ABSURD SENSIBILITY.", "ABSURDO. SENSIBILIDADE ABSURDA."], ["Every answer is true to the one who gives it.", "Toda resposta é verdadeira para quem a dá."], ["There is no interference. Nothing is definitive.", "Não há interferência. Nada é definitivo."], ["Everything coexists.", "Tudo coexiste."], ["Skin to eyes.", "Da pele aos olhos."], ["Matter to image.", "Da matéria à imagem."], ["Body to thought.", "Do corpo ao pensamento."], ["What do you see?", "O que você vê?"], ["What do you feel?", "O que você sente?"], ["My absurd has no beginning and no end.", "Meu absurdo não tem começo nem fim."], ["It is an ongoing field of interpretation.", "É um campo contínuo de interpretação."], ["The absurd is my revolt armed with art, paint and skin.", "O absurdo é minha revolta armada de arte, tinta e pele."], ["Previous", "Anterior"], ["Next", "Próximo"], ["Collaborators", "Colaboradores"], ["CONTACT", "CONTATO"], ["BASED IN", "COM BASE EM"], ["© Copyright 2026 ASS-OCIATION Art by Renata Sousa - All Rights Reserved", "© 2026 ASS-OCIATION — Arte de Renata Sousa. Todos os direitos reservados."], ["Co-creator of ASS-OCIATION & artistic collaborator.", "Cocriador do ASS-OCIATION e colaborador artístico."], ["Photographer & visual artist.", "Fotógrafo e artista visual."], ["Supporting designer & visual artist.", "Designer de apoio e artista visual."], ["Exhibitions. Collaborations. Commissions.", "Exposições. Colaborações. Encomendas artísticas."], ["ARTIST / DANCER / PERFORMER", "ARTISTA / DANÇARINA / PERFORMER"], ["Renata Sousa (b. 1990, Paraná, Brazil) is a multidisciplinary artist, dancer, performer and communicator currently based in Portugal.", "Renata Sousa (n. 1990, Paraná, Brasil) é uma artista multidisciplinar, dançarina, performer e comunicadora, atualmente radicada em Portugal."], ["With a background in dance and a degree in Social Communication and Journalism, her artistic practice investigates human existence and its physical traces through movement, paint, fabric, sound and writing.", "Com trajetória na dança e formação em Comunicação Social e Jornalismo, sua prática artística investiga a existência humana e seus vestígios físicos por meio do movimento, da tinta, do tecido, do som e da escrita."], ["Through ASS-OCIATION, her ongoing artistic research, she explores the body as an archive and a territory of friction, working directly with gesture, pressure and raw matter.", "Por meio do ASS-OCIATION, sua pesquisa artística em desenvolvimento, explora o corpo como arquivo e território de fricção, trabalhando diretamente com o gesto, a pressão e a matéria bruta."], ["Her practice brings together contemporary dance, live material creation, multilingual vocal experimentation, costume construction and audiovisual research.", "Sua prática reúne dança contemporânea, criação material ao vivo, experimentação vocal multilíngue, construção de figurinos e pesquisa audiovisual."]]);
  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
  const entries = [];
  while (walker.nextNode()) {
